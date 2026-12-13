@@ -1,0 +1,42 @@
+[project]
+name = "smart-grid-forecasting"
+version = "0.1.0"
+description = "Gerçek zamanlı akıllı şebeke tahmin ve anomali platformu"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "confluent-kafka>=2.5",
+    "psycopg[binary]>=3.2",
+    "jsonschema[format-nongpl]>=4.23",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.7",
+    "pre-commit>=4.0",
+]
+api = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+# Sonraki aşamalarda eklenecek gruplar: forecasting (lightgbm, darts/neuralforecast, mlflow),
+# flows (prefect), dbt (dbt-postgres), anomaly (scikit-learn, python-telegram-bot)
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "SIM108"]  # Türkçe karakterler (ı, ş, ğ) belirsiz karakter sayılmasın
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
